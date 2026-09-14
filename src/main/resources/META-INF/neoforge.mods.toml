@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "All Rights Reserved"
+issueTrackerURL = "https://github.com/Andrewwwwwwwwwwwwwww/bedrocktoolbehavior-neoforge/issues"
+
+[[mods]]
+modId = "bedrocktoolbehavior"
+version = "${version}"
+displayName = "BedrockToolBehavior"
+authors = "Andrewwwwwwwwwwwwwww"
+description = '''Holding right-click with a hoe, shovel or axe keeps up with the crosshair instead of ticking along at five uses a second, so sweeping across ground tills, paths or strips every block you pass rather than every fourth one. Client-side, works on vanilla servers.'''
+
+[[dependencies.bedrocktoolbehavior]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.2.0.0-beta,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.bedrocktoolbehavior]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.2,26.3)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[mixins]]
+config = "bedrocktoolbehavior.client.mixins.json"
