@@ -8,6 +8,7 @@ modId = "bedrocktoolbehavior"
 version = "${version}"
 displayName = "BedrockToolBehavior"
 authors = "Andrewwwwwwwwwwwwwww"
+logoFile = "assets/bedrocktoolbehavior/icon.png"
 description = '''Holding right-click with a hoe, shovel or axe keeps up with the crosshair instead of ticking along at five uses a second, so sweeping across ground tills, paths or strips every block you pass rather than every fourth one. Client-side, works on vanilla servers.'''
 
 [[dependencies.bedrocktoolbehavior]]
