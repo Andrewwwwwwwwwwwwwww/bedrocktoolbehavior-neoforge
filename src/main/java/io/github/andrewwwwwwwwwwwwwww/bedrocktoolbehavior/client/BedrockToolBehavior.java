@@ -12,7 +12,7 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import org.lwjgl.glfw.GLFW;
+import com.mojang.blaze3d.platform.InputConstants;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -54,7 +54,7 @@ public class BedrockToolBehavior {
                 new KeyMapping.Category(Identifier.fromNamespaceAndPath(MOD_ID, "keys"));
         event.registerCategory(category);
 
-        toggle = new KeyMapping("key.bedrocktoolbehavior.toggle", GLFW.GLFW_KEY_APOSTROPHE, category);
+        toggle = new KeyMapping("key.bedrocktoolbehavior.toggle", InputConstants.KEY_APOSTROPHE, category);
         event.register(toggle);
     }
 
