@@ -33,4 +33,13 @@ public class MultiPlayerGameModeMixin {
             cir.setReturnValue(InteractionResult.FAIL);
         }
     }
+
+    @Inject(method = "useItemOn", at = @At("RETURN"))
+    private void bedrocktoolbehavior$recordUse(LocalPlayer player, InteractionHand hand,
+                                               BlockHitResult hit,
+                                               CallbackInfoReturnable<InteractionResult> cir) {
+        if (cir.getReturnValue().consumesAction()) {
+            UseRateTracker.recordUse(player, hit);
+        }
+    }
 }
