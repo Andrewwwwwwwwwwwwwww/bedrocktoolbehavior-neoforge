@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.1 (2026-12-18)
+
+- Fixed the offhand not working while holding an axe, shovel or hoe.
+
 ## v1.1.0 (2026-09-15)
 
 - Minecraft 26.3 build added (Fabric Loader 0.19.3 → 0.19.5, Fabric API 0.152.1+26.2 → 0.160.5+26.3).

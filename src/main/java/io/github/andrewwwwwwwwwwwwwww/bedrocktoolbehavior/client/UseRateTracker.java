@@ -112,12 +112,15 @@ public final class UseRateTracker {
         ToolBehaviorConfig cfg = ToolBehaviorConfig.get();
         if (!cfg.enabled || !holdingEnabledTool(player, cfg)) return false;
 
-        BlockPos pos = hit.getBlockPos().immutable();
-        Long last = recent.get(pos);
-        if (last != null && tick - last < cooldownTicks()) return true;
+        Long last = recent.get(hit.getBlockPos());
+        return last != null && tick - last < cooldownTicks();
+    }
 
-        recent.put(pos, tick);
-        return false;
+    // only a use that did something counts, so a main hand pass still lets the offhand try
+    public static void recordUse(LocalPlayer player, BlockHitResult hit) {
+        ToolBehaviorConfig cfg = ToolBehaviorConfig.get();
+        if (!cfg.enabled || !holdingEnabledTool(player, cfg)) return;
+        recent.put(hit.getBlockPos().immutable(), tick);
     }
 
     private static long cooldownTicks() {
